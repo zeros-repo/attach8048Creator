@@ -59,9 +59,17 @@ contract attach8048 is Ownable{
 
     function metadata(uint256 tokenId, string calldata key) public view returns (bytes memory){
         if (keccak256(bytes(key)) == keccak256(bytes("full_onchain_image"))){
-            if ( metadatas[tokenId]["png"].length > 0 ||metadatas[tokenId]["jpeg"].length > 0 || metadatas[tokenId]["svg"].length > 0 ) {
-            return bytes("true");
-        }
+            if ( metadatas[tokenId]["png"].length > 0 ) {
+                return bytes("png");
+            }
+
+            if (metadatas[tokenId]["jpeg"].length > 0) {
+                return bytes("jpeg");
+            }
+
+            if (metadatas[tokenId]["svg"].length > 0 ) {
+                return bytes("svg");
+            }
         }
         return metadatas[tokenId][key];
     }
